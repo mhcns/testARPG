@@ -3,23 +3,30 @@ using UnityEngine;
 
 public class Health
 {
-    public int currentHealth;
-    public int maxHealth;
+    public int Current;
+    public int Max;
 
     public Action OnDeath;
 
     public Health(int current, int max)
     {
-        currentHealth = current;
-        maxHealth = max;
+        Current = current;
+        Max = max;
+    }
+
+    public void ModifyMaxHealth(int amount)
+    {
+        Max += amount;
+        Current = Mathf.Min(Current, Max);
     }
 
     public void TakeDamage(int damageAmount)
     {
-        if (currentHealth <= 0) return;
+        if (Current <= 0)
+            return;
 
-        currentHealth -= damageAmount;
-        if(currentHealth <= 0)
+        Current -= damageAmount;
+        if (Current <= 0)
         {
             OnDeath?.Invoke();
         }

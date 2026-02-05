@@ -9,7 +9,7 @@ public class FireDamageModifierData : ModifierData
 
     public override void ApplyModifier(CharacterStats stats)
     {
-        foreach (Damage dmg in stats.AdditionalDamages)
+        foreach (Damage dmg in stats.RealStats.AdditionalDamages)
         {
             if (dmg.Type == DamageType.Fire)
             {
@@ -17,7 +17,7 @@ public class FireDamageModifierData : ModifierData
             }
             else
             {
-                stats.AddDamage(new Damage((int)fireDamageIncrease, DamageType.Fire));
+                stats.RealStats.AddDamage(new Damage((int)fireDamageIncrease, DamageType.Fire));
             }
         }
     }

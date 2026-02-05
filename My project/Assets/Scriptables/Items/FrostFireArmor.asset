@@ -18,3 +18,4 @@ MonoBehaviour:
   rarity: 1
   modifiers:
   - {fileID: 11400000, guid: 25437b71b43e9f542bf6352208161885, type: 2}
+  - {fileID: 11400000, guid: 7ec11baded9bfa14eab32943072a9a4d, type: 2}

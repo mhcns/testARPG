@@ -9,7 +9,7 @@ public class ChaosDamageModifierData : ModifierData
 
     public override void ApplyModifier(CharacterStats stats)
     {
-        foreach (Damage dmg in stats.AdditionalDamages)
+        foreach (Damage dmg in stats.RealStats.AdditionalDamages)
         {
             if (dmg.Type == DamageType.Chaos)
             {
@@ -17,7 +17,7 @@ public class ChaosDamageModifierData : ModifierData
             }
             else
             {
-                stats.AddDamage(new Damage((int)chaosDamageIncrease, DamageType.Chaos));
+                stats.RealStats.AddDamage(new Damage((int)chaosDamageIncrease, DamageType.Chaos));
             }
         }
     }
