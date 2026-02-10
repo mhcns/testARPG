@@ -8,6 +8,7 @@ public class ItemData : ScriptableObject
     public string description;
     public Sprite icon;
     public Rarity rarity;
+    public ModifierData baseModifier;
     public List<ModifierData> modifiers;
     public UniqueEffect uniqueEffect;
 }
@@ -24,5 +25,5 @@ public enum Rarity
     Uncommon,
     Rare,
     Epic,
-    Legendary
+    Legendary,
 }

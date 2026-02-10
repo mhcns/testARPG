@@ -1,29 +1,32 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterStats))]
 public class Character : IDamageble
 {
-    public Health health { get;}
-    public CharacterStats stats { get; }
-    public bool isDead => health.currentHealth <= 0;
+    public CharacterStats Stats { get; }
+    public Health Health => Stats.Health;
+    public PowerSource PowerSource => Stats.PowerSource;
+    public bool isDead => Health.Current <= 0;
 
     public Character(Health health, CharacterStats stats)
     {
-        this.health = health;
-        this.stats = stats;
-
-        this.health.OnDeath += Die;
+        Stats = stats;
+        Health.OnDeath += Die;
     }
 
     void Die()
     {
         Debug.Log("Character has died.");
+
+        Health.OnDeath -= Die;
+
         // stop inputs, play death animation, etc.
     }
 
     public void TakeDamage(Damage damage)
     {
         int realDamageAmount = CalculateRealDamageAmount(damage);
-        health.TakeDamage(realDamageAmount);
+        Health.TakeDamage(realDamageAmount);
     }
 
     private int CalculateRealDamageAmount(Damage damage)
@@ -37,25 +40,25 @@ public class Character : IDamageble
         switch (damage.Type)
         {
             case DamageType.Physical:
-                realDamage -= stats.Armor;
+                realDamage -= Stats.Armor;
                 break;
             case DamageType.Fire:
-                realDamage -= stats.Resistences.fire;
+                realDamage -= Stats.Resistances.Fire;
                 break;
             case DamageType.Cold:
-                realDamage -= stats.Resistences.cold;
+                realDamage -= Stats.Resistances.Cold;
                 break;
             case DamageType.Lightning:
-                realDamage -= stats.Resistences.lightning;
+                realDamage -= Stats.Resistances.Lightning;
                 break;
             case DamageType.Chaos:
-                realDamage -= stats.Resistences.chaos;
+                realDamage -= Stats.Resistances.Chaos;
                 break;
             case DamageType.True:
                 // True damage ignores resistances
                 break;
         }
 
-        return negativeDamage? realDamage : Mathf.Max(realDamage, 0); // Ensure damage is not negative
+        return negativeDamage ? realDamage : Mathf.Max(realDamage, 0); // Ensure damage is not negative
     }
 }

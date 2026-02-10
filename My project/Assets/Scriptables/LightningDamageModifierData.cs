@@ -9,7 +9,7 @@ public class LightningDamageModifierData : ModifierData
 
     public override void ApplyModifier(CharacterStats stats)
     {
-        foreach (Damage dmg in stats.AdditionalDamages)
+        foreach (Damage dmg in stats.RealStats.AdditionalDamages)
         {
             if (dmg.Type == DamageType.Lightning)
             {
@@ -17,7 +17,9 @@ public class LightningDamageModifierData : ModifierData
             }
             else
             {
-                stats.AddDamage(new Damage((int)lightningDamageIncrease, DamageType.Lightning));
+                stats.RealStats.AddDamage(
+                    new Damage((int)lightningDamageIncrease, DamageType.Lightning)
+                );
             }
         }
     }

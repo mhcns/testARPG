@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbd4ec840ca62a44fae2a53f300be846, type: 3}
   m_Name: ColdDmg +10
   m_EditorClassIdentifier: Assembly-CSharp::ColdDamageModifierData
-  coldDamageIncrease: 0
+  coldDamageIncrease: 10
