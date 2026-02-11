@@ -18,6 +18,7 @@ public struct Resistances
     public int Chaos;
 }
 
+[Serializable]
 public class CharacterStats
 {
     [Header("Base Stats")]
@@ -30,6 +31,7 @@ public class CharacterStats
     public int Armor;
     public int Evasion;
     public float AttackSpeed;
+    public float MoveSpeed;
     public Health Health;
     public PowerSource PowerSource;
     public int HealthRegen;
@@ -51,6 +53,7 @@ public class CharacterStats
         int armor,
         int evasion,
         float atkSpeed,
+        float moveSpeed,
         Health health,
         PowerSource powerSource,
         int healthRegen,
@@ -67,6 +70,7 @@ public class CharacterStats
         Armor = armor;
         Evasion = evasion;
         AttackSpeed = atkSpeed;
+        MoveSpeed = moveSpeed;
         Health = health;
         PowerSource = powerSource;
         HealthRegen = healthRegen;
@@ -80,22 +84,7 @@ public class CharacterStats
             resistences.Lightning,
             resistences.Chaos
         );
-        RealStats = new(
-            Strength,
-            Dexterity,
-            Intellect,
-            Armor,
-            Evasion,
-            AttackSpeed,
-            Health,
-            PowerSource,
-            HealthRegen,
-            PowerSourceRegen,
-            LifeSteal,
-            ManaLeech,
-            AdditionalDamages,
-            Resistances
-        ); // Initially, RealStats is the same as base stats. It will be modified by modifiers.
+        RealStats = this; // Initially, RealStats is the same as base stats. It will be modified by modifiers.
     }
 
     public void AddDamage(Damage damage)
@@ -118,6 +107,7 @@ public class CharacterStats
         RealStats.Armor = Armor;
         RealStats.Evasion = Evasion;
         RealStats.AttackSpeed = AttackSpeed;
+        RealStats.MoveSpeed = MoveSpeed;
         RealStats.CritChance = CritChance;
         RealStats.CritDamage = CritDamage;
         RealStats.Health.Max = Health.Max;

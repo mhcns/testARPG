@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-[RequireComponent(typeof(CharacterStats))]
+[Serializable]
 public class Character : IDamageble
 {
     public CharacterStats Stats { get; }
